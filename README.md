@@ -78,7 +78,6 @@ Better String formatting in Java (imo)
 
 * Java 17+
 
-
 ## Download
 
 * Maven:
