@@ -4,8 +4,7 @@ Better String formatting in Java (imo)
 
 ## Features
 
-* **Familiar log4j style string formatting with a bit more _pizzazz_**
-  **With aliases for `Str.format`, `Str.fmt` and `Str.f` for those who wanna go fast:**
+* **Familiar log4j style string formatting with a bit more _pizzazz_, with aliases for `Str.format`, `Str.fmt` and `Str.f` for those who wanna go fast:**
 
   ```java
   import com.soda3x.str.Str;
