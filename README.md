@@ -77,3 +77,68 @@ Better String formatting in Java (imo)
 ## Requirements
 
 * Java 17+
+
+
+## Download
+
+* Maven:
+
+  ```xml
+  <dependency>
+    <groupId>com.soda3x</groupId>
+    <artifactId>str-fmt</artifactId>
+    <version>1.0.0</version>
+  </dependency>
+  ```
+
+* Gradle (Kotlin):
+
+  ```kotlin
+  repositories {
+    mavenCentral()
+  }
+
+  dependencies {
+    implementation("com.soda3x:str-fmt:1.0.0")
+  }
+  ```
+
+* Gradle (Groovy):
+
+  ```groovy
+  repositories {
+    mavenCentral()
+  }
+
+  dependencies {
+    implementation 'com.soda3x:str-fmt:1.0.0'
+  }
+  ```
+
+* Bazel:
+
+  `MODULE.bazel`
+
+  ```py
+  bazel_dep(name = "rules_jvm_external", version = "6.7")
+
+  maven = use_extension("@rules_jvm_external//:extensions.bzl", "maven")
+  maven.install(
+      artifacts = [
+          "com.soda3x:str-fmt:1.0.0",
+      ],
+      repositories = [
+          "https://maven.org",
+      ],
+  )
+  use_repo(maven, "maven")
+  ```
+
+  `BUILD.bazel`
+
+  ```py
+    deps = [
+        "@maven//:com_soda3x_str_fmt",
+    ],
+)
+  ```
