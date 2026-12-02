@@ -116,12 +116,14 @@ class TestStr {
     int[] numbers = { 1, 2, 3 };
     char[] chars = { 'a', 'b', 'c' };
     Map<String, Object> data = Map.of("nums", numbers, "chars", chars);
-
-    Assertions.assertEquals("{chars=[a, b, c], nums=[1, 2, 3]}", Str.format("{}", data));
+    // Maps are not ordered so we cannot guarantee the order the string displays
+    // these
+    Assertions.assertTrue(Str.format("{}", data).contains("chars=[a, b, c]"));
+    Assertions.assertTrue(Str.format("{}", data).contains("nums=[1, 2, 3]"));
   }
 
   @Test
-  void testStrFormatInheritanceAndEmptyObject() {
+  void testStrFormatInheritance() {
     class Base {
       String id = "123";
     }
@@ -134,7 +136,16 @@ class TestStr {
           role: "admin",
           id: "123"
         }""", Str.format("{}", new Child()));
+  }
 
+  @Test
+  void testStrFormatRecord() {
+    record TestRecord(String foo, String bar){}
+    Assertions.assertEquals("TestRecord[foo=hello, bar=world]", Str.format("{}", new TestRecord("hello", "world")));
+  }
+
+  @Test
+  void testStrFormatEmptyObject() {
     Assertions.assertEquals("Object {}", Str.format("{}", new Object()));
   }
 
@@ -161,6 +172,16 @@ class TestStr {
   @Test
   void testStrFormatNoTemplate() {
     Assertions.assertNull(Str.format(null, "Brad"));
+  }
+
+  @Test
+  void testStrFormatFmtAlias() {
+    Assertions.assertEquals("All your base are belong to us", Str.fmt("All {} base are belong to {}", "your", "us"));
+  }
+
+  @Test
+  void testStrFormatFAlias() {
+    Assertions.assertEquals("Set us up the bomb", Str.f("Set {} up the {}", "us", "bomb"));
   }
 
 }

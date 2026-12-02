@@ -1,13 +1,15 @@
 plugins {
   java
+  jacoco
+  signing
 }
 
 group = "com.soda3x"
 version = "1.0.0"
 
 java {
-  sourceCompatibility = JavaVersion.VERSION_21
-  targetCompatibility = JavaVersion.VERSION_21
+  sourceCompatibility = JavaVersion.VERSION_17
+  targetCompatibility = JavaVersion.VERSION_17
 }
 
 repositories {
@@ -22,6 +24,15 @@ dependencies {
 
 tasks.test {
   useJUnitPlatform()
+  finalizedBy(tasks.jacocoTestReport)
+}
+
+tasks.jacocoTestReport {
+  dependsOn(tasks.test) 
+  reports {
+    xml.required.set(true)
+    html.required.set(true)
+  }
 }
 
 tasks.withType<JavaCompile>() {
