@@ -140,5 +140,4 @@ Better String formatting in Java (imo)
     deps = [
         "@maven//:com_soda3x_str_fmt",
     ],
-)
   ```
